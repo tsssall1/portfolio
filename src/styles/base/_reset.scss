@@ -1,0 +1,92 @@
+/* Modern Reset - убираем только самое надоедливое */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    /* Плавный скролл для якорей */
+    scroll-behavior: smooth;
+
+    /* Фикс размера шрифта для доступности */
+    font-size: 140%;
+
+    @media (max-width: 1400px) {
+        font-size: 120%;
+    }
+
+    @media (max-width: 800px) {
+        font-size: 80%;
+    }
+
+    /* Убирает горизонтальный скролл если что-то вылазит */
+    // overflow-x: hidden;
+    font-family: $font-primary;
+}
+
+body {
+    /* Минимальная высота на весь вьюпорт */
+    min-height: 100vh;
+
+    /* Стандартный рендеринг шрифтов */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Предотвращает сдвиг контента при появлении скролла */
+    line-height: 1.5;
+}
+
+/* Убираем стандартные стили у списков */
+ol,
+ul {
+    list-style: none;
+}
+
+/* Убираем подчеркивание у ссылок, добавляем плавность */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Убираем стандартные стили у кнопок и инпутов */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+input {
+    display: block;
+    flex-grow: 1;
+}
+
+/* Убираем стандартные стили у картинок */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Убираем кавычки у цитат */
+blockquote,
+q {
+    quotes: none;
+}
+
+/* Таблицы */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}

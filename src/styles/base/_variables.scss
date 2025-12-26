@@ -1,0 +1,113 @@
+:root {
+
+    --c-dark: oklch(from var(--c-neutral) calc(l - 0.25) c h / 1);
+    --c-neutral: oklch(62.811% 0.02637 262.077);
+    --c-light: oklch(from var(--c-neutral) calc(l + 0.25) c h / 1);
+
+
+    --bg-dark: oklch(from var(--c-dark) l c h); //oklch(0.1 0 300);
+    --bg: oklch(from var(--c-neutral) l c h);
+    --bg-light: oklch(from var(--c-light) l c h);
+
+    --text: oklch(0.90 0 300);
+    --text-muted: oklch(0.75 0 300);
+    --highlight: oklch(0.5 0 300);
+
+    --border: oklch(0.4 0.1 305);
+    --border-muted: oklch(0.3 0.05 305);
+    --primary: oklch(75.335% 0.15063 233.979);
+    --secondary: oklch(48.709% 0.01289 256.809);
+    --accent: oklch(66.024% 0.18785 250.198);
+    --danger: oklch(0.7 0.09 30);
+    --warning: oklch(0.7 0.09 100);
+    --success: oklch(0.7 0.09 160);
+    --info: oklch(0.7 0.09 260);
+}
+
+body.light {
+    --bg-dark: oklch(from var(--c-dark) calc(1 - l) c h);
+    --bg: oklch(from var(--c-neutral) calc(1 - l) c h);
+    --bg-light: oklch(from var(--c-light) calc(1 - l) c h);
+
+    --text: oklch(from var(--c-dark) calc(1 - l) c h);
+    --text-muted: oklch(from var(--c-neutral) calc(1 - l) c h);
+    --highlight: oklch(from var(--c-light) calc(1 - l) c h);
+
+}
+
+// =============================================================================
+// TYPOGRAPHY
+// =============================================================================
+
+$font-primary: 'tahoma';
+$font-secondary: 'oswald';
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px  
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-xxl: 4rem; // 24px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-loose: 1.75;
+
+// =============================================================================
+// SPACING SYSTEM (8px grid)
+// =============================================================================
+
+$space-unit: 1rem; // 8px
+
+$space-1: $space-unit * 0.5; // 4px
+$space-2: $space-unit; // 8px  
+$space-3: $space-unit * 1.5; // 12px
+$space-4: $space-unit * 2; // 16px
+$space-5: $space-unit * 3; // 24px
+$space-6: $space-unit * 4; // 32px
+$space-7: $space-unit * 6; // 48px
+$space-8: $space-unit * 8; // 64px
+
+// =============================================================================
+// BREAKPOINTS
+// =============================================================================
+
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1200px;
+
+// =============================================================================
+// SHADOWS
+// =============================================================================
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+// =============================================================================
+// BORDER RADIUS
+// =============================================================================
+
+$radius-sm: .25rem;
+$radius-md: .5rem;
+$radius-lg: 1rem;
+$radius-xl: 2rem;
+$radius-full: 50%;
+
+// =============================================================================
+// Z-INDEX SCALE
+// =============================================================================
+
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal: 1040;
+$z-popover: 1050;
+$z-tooltip: 1060;

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровое Решение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <!--попробуем затестить swiper.js-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+</head>
+
+<body>
+    <header>
+        <div class="width-container">
+            <!-- <button onclick="toggleDarkMode()">тема</button> -->
+            <div class="container">
+                <div class="logo">
+                    <a href="./index.html">
+                        ЦИФРОВОЕ РЕШЕНИЕ
+                    </a>
+                </div>
+                <!-- Чекбокс для переключения меню -->
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+                <!-- Кнопка бургер-меню -->
+                <label for="menu-toggle" class="burger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <nav class="main-nav">
+                    <ul class="menu">
+                        <li class="menu-item"><a href="./index.html">Главная</a></li>
+                        <li class="menu-item menu-item-has-children">
+                            <a href="./">Услуги</a>
+                            <ul class="sub-menu">
+                                <li class="menu-item"><a href="./ecommerce.html">Интернет-магазин</a></li>
+                                <li class="menu-item"><a href="./landing.html">Лендинг</a></li>
+                                <li class="menu-item"><a href="./business-card.html">Сайт-визитка</a></li>
+                                <li class="menu-item"><a href="./corporate.html">Корпоративный сайт</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item"><a class="active" href="./acquiring.html">Эквайринг</a></li>
+                        <li class="menu-item"><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <label for="menu-toggle" class="menu-overlay"></label>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="width-container">
+                <div class="title title-left">
+                    <h1>Цифровое <br> решение</h1>
+                </div>
+                <div class="title title-right">
+                    <h2>
+                        Если вам нужен <b>качественный сайт</b>, который действительно работает — мы всё сделаем за
+                        вас.
+                    </h2>
+                    <button id="ctaTop" class="cta" onclick="showMainDialog()">Оставить заявку</button>
+                </div>
+            </div>
+        </section>
+        <dialog id="formDialog">
+            <div class="form-container">
+                <div class="form-text section-description">
+                    <h3 class="section-title">Оставьте заявку</h3>
+                    <p>Мы свяжемся с Вами, бесплатно рассчитаем стоимость <br>и подготовим коммерческое предложение</p>
+                </div>
+                <form class="telegram-form">
+                    <input name="name" type="text" placeholder="Имя" required>
+                    <input name="phone" type="tel" placeholder="Телефон" required>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </dialog>
+        <section class="list-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Кто мы</div>
+                    <h2 class="section-title">Профессиональная команда разработчиков</h2>
+                </div>
+                <div class="section-content">
+                    <p>
+                        Наша веб-студия занимается <b>профессиональной разработкой сайтов</b> и созданием цифровых
+                        решений,
+                        которые помогают компаниям
+                        привлекать клиентов, увеличивать продажи и укреплять бренд. Мы создаём сайты «под ключ» — от
+                        аналитики и дизайна до
+                        программирования, контента и технической поддержки.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="list-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Как мы работаем</div>
+                    <h2 class="section-title">Создание сайтов под ключ: полный цикл разработки</h2>
+                </div>
+                <div class="section-content">
+                    <p>Мы работаем по полной методологии и закрываем все этапы:</p>
+                    <ul>
+                        <li>
+                            <h3>✔ Аналитика проекта</h3>
+                            <p>Изучаем нишу, конкурентность, целевую аудиторию. Формируем структуру сайта и УТП.</p>
+                        </li>
+                        <li>
+                            <h3>✔ Индивидуальный дизайн</h3>
+                            <p>
+                                Создаём современный интерфейс, понятный пользователю и соответствующий бренд-гайду.
+                                <br> UX + UI = сайт, который удобно использовать.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>✔ Программирование</h3>
+                            <p>
+                                Разрабатываем сайты на современных технологиях:
+                                WordPress, Tilda, Bitrix, Laravel, React, Tailwind.
+                                Сайт будет быстрым, защищённым и адаптивным.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>✔ Наполнение контентом</h3>
+                            <p>Подготовим тексты, изображения, форму заявки, каталог, карточки товаров.</p>
+                        </li>
+                        <li>
+                            <h3>✔ Техническая оптимизация под SEO</h3>
+                            <p>
+                                Закладываем SEO-фундамент уже на этапе разработки: правильная структура, микроразметка,
+                                чистый код.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>✔ Запуск и поддержка</h3>
+                            <p>
+                                Настраиваем домен, почту, хостинг, интеграции. Гарантируем поддержку после публикации.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="ourProjects" class="cards-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Портфолио</div>
+                    <h2 class="section-title">Услуги нашей веб-студии</h2>
+                </div>
+            </div>
+            <!-- Swiper карусель -->
+            <div class="swiper our-projects-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="assets/images/e-commerce.png" alt="Магазин одежды">
+                            </div>
+                            <h3 class="card-title">Создание интернет-магазинов</h3>
+                            <p>Разрабатываем интернет-магазины с удобным каталогом, корзиной, фильтрами,
+                                онлайн-оплатой
+                                и системой управления заказами.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="assets/images/landing-page.png" alt="Магазин одежды">
+                            </div>
+                            <h3 class="card-title">Разработка лендингов</h3>
+                            <p>Эффективные одностраничники с сильной структурой и высокой конверсией. Под запуск рекламы
+                                или презентацию продукта.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="assets/images/tilda.png" alt="Магазин одежды">
+                            </div>
+                            <h3 class="card-title">Сайты на WordPress и Tilda</h3>
+                            <p>Быстро, удобно, максимально адаптировано под SEO. Отличный вариант для малого и среднего
+                                бизнеса.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="assets/images/website.png" alt="Магазин одежды">
+                            </div>
+                            <h3 class="card-title">Индивидуальная веб-разработка</h3>
+                            <p>Сложные проекты, личные кабинеты, интеграции с CRM, API, автоматизация.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="assets/images/tech-support.png" alt="Автосервис">
+                            </div>
+                            <h3 class="card-title">Техническая поддержка сайтов</h3>
+                            <p>Обновления, правки, ускорение, защита, хостинг-администрирование. Работает 24/7.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Навигационные кнопки -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+                <!-- Пагинация (точки) -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+        <section id="ourAdvantages" class="cards-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Преимущества</div>
+                    <h1 class="section-title">Почему клиенты выбирают именно нас?</h1>
+                </div>
+                <div class="cards card-row1">
+                    <div class="card ">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Создаём сайты, которые приносят заявки</h3>
+                        <p>Мы учитываем не только дизайн — но и маркетинг, SEO, аналитику, юзабилити.</p>
+                    </div>
+                    <div class="card ">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Работаем под ключ</h3>
+                        <p>От идеи до полностью готового продукта, без необходимости искать других подрядчиков.</p>
+                    </div>
+                    <div class="card ">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Понятные сроки и фиксированная стоимость</h3>
+                        <p>Работаем по договору, предоставляем план-график, фиксируем цену.</p>
+                    </div>
+                </div>
+                <div class="cards card-row2">
+                    <div class="card ">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">Современные технологии</h3>
+                        <p>Сайты быстро грузятся, безопасны и идеально отображаются на всех устройствах.</p>
+                    </div>
+                    <div class="card ">
+                        <div class="card-icon"></div>
+                        <h3 class="card-title">SEO-подготовка с нуля</h3>
+                        <p>Каждая страница оптимизирована под ключевые запросы и поисковую выдачу.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="list-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Стоимость</div>
+                    <h2 class="section-title">Стоимость разработки сайта</h2>
+                </div>
+                <div class="section-content">
+                    <p>
+                        Стоимость зависит от вида сайта, объёма функционала и технических требований.
+                        У нас прозрачная система расчётов после согласования с менеджером:
+                    </p>
+                    <ul class="marked">
+                        <li>Лендинг</li>
+                        <li>Корпоративный сайт</li>
+                        <li>Интернет-магазин</li>
+                        <li>Индивидуальная разработка</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="form-section">
+            <div class="width-container">
+                <div class="form-container">
+                    <div class="form-text section-description">
+                        <h3 class="section-title">Оставьте заявку</h3>
+                        <p>— мы бесплатно рассчитаем стоимость и подготовим коммерческое предложение.</p>
+                    </div>
+                    <form class="telegram-form">
+                        <input name="name" type="text" placeholder="Имя" required>
+                        <input name="phone" type="tel" placeholder="Телефон" required>
+                        <button type="submit">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="list-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Как мы создаем сайт</div>
+                    <h2 class="section-title">этапы разработки</h2>
+                </div>
+                <div class="section-content">
+                    <ol class="marked">
+                        <li>Брифинг и анализ ниши</li>
+                        <li>Создание структуры и прототипа</li>
+                        <li>Дизайн сайта</li>
+                        <li>Верстка и программирование</li>
+                        <li>Интеграции, формы, CRM</li>
+                        <li>SEO-настройки</li>
+                        <li>Тестирование</li>
+                        <li>Публикация сайта</li>
+                        <li>Поддержка и развитие</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <!-- <section id="faqSection">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">FAQ</div>
+                    <div class="section-title">Частые вопросы</div>
+                    <div class="accordion">
+                        <label class="accordion__heading"><input type="checkbox" name="ac1">На какие платформы вы
+                            делаете
+                            мобильные
+                            приложения?</label>
+                        <div class="accordion__content">
+                            <div class="inner">
+                                <p>
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                </p>
+                            </div>
+                        </div>
+                        <label class="accordion__heading"><input type="checkbox" name="ac1">На какие платформы вы
+                            делаете
+                            мобильные
+                            приложения?</label>
+                        <div class="accordion__content">
+                            <div class="inner">
+                                <p>
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                </p>
+                            </div>
+                        </div>
+                        <label class="accordion__heading"><input type="checkbox" name="ac1">На какие платформы вы
+                            делаете
+                            мобильные приложения?</label>
+                        <div class="accordion__content">
+                            <div class="inner">
+                                <p>
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                </p>
+                            </div>
+                        </div>
+                        <label class="accordion__heading"><input type="checkbox" name="ac1">На какие платформы вы
+                            делаете
+                            мобильные
+                            приложения?</label>
+                        <div class="accordion__content">
+                            <div class="inner">
+                                <p>
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                </p>
+                            </div>
+                        </div>
+                        <label class="accordion__heading"><input type="checkbox" name="ac1">На какие платформы вы
+                            делаете
+                            мобильные
+                            приложения?</label>
+                        <div class="accordion__content">
+                            <div class="inner">
+                                <p>
+                                    Наша команда разрабатывает мобильные приложения для iOS, Android и Windows устройств
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- <section id="aboutUs" class="cards-section">
+            <div class="width-container">
+                <div class="section-description">
+                    <div class="heading-title">Компания</div>
+                    <div class="section-title">О нашей команде разработчиков</div>
+                    <p>
+                        Вайбкодика - это вообще отвал. Вы платите - мы делаем, отдаем вам - вы радуетесь, клиентов
+                        миллиард, денег вообще охренилиард, вы так благодарны будете нам, что мы есть - что сами на чай
+                        нам отвалите пару лямов, а мы и не откажемся.
+                        <br>
+                        А сами мы вообще такие опытные ребята, не то что остальные, мда
+                    </p>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="assets/images/hero-image-1png.png" alt="">
+                        </div>
+                        <div class="card-title">Интеллектулы в нашей команде</div>
+                        <p> - мало того, что разумисты, так еще и чиловые ребята, которые порожняком не гонят, но без
+                            напряга решают ваши проблемы</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="assets/images/hero-image-1png.png" alt="">
+                        </div>
+                        <div class="card-title">В нашей команде для Вас каждый день работают</div>
+                        <p>без устали и отдыха, без выходных и праздников, дней рождений, нового года, восьмого марта и
+                            дня космонавтики. Честно.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="assets/images/hero-image-1png.png" alt="">
+                        </div>
+                        <div class="card-title">Помимо разработки приложений,</div>
+                        <p>мы еще и писать нормально умеем, грамотно, не деля слова почем зря, не пропуская буквы и
+                            правильно используя -ться и -тся (ужас)</p>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+        <section class="form-section">
+            <div class="width-container">
+                <div class="form-container">
+                    <div class="form-text section-description">
+                        <h3 class="section-title">Готовы начать разработку сайта?</h3>
+                        <p>Заполните форму или свяжитесь с нами — мы предложим оптимальное решение для вашего бизнеса и
+                            подготовим концепцию
+                            проекта бесплатно.</p>
+                    </div>
+                    <form class="telegram-form">
+                        <input name="name" type="text" placeholder="Имя" required>
+                        <input name="phone" type="tel" placeholder="Телефон" required>
+                        <button type="submit">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="width-container">
+            <div class="columns">
+                <div class="column">
+                    <div class="logo">ЦИФРОВОЕ РЕШЕНИЕ</div>
+                    <div class="legal-info">
+                        <div class="trademark">Товарный знак «ЦИФРОВОЕ РЕШЕНИЕ»® является зарегистрированным и
+                            охраняется</div>
+                        <div class="copyright">© ООО «ЦИФРОВОЕ РЕШЕНИЕ», 2025 - 2030.
+                        </div>
+                        <ul>
+                            <li><a href="">Публичная оферта</a></li>
+                            <li><a href="">Политика конфиденциальности</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="title">Карта сайта</div>
+                    <ul>
+                        <li><a href="./index.html">Главная</a></li>
+                        <li><a href="./ecommerce.html">Интернет-магазин</a></li>
+                        <li><a href="./landing.html">Лендинг</a></li>
+                        <li><a href="./business-card.html">Сайт-визитка</a></li>
+                        <li><a href="./corporate.html">Корпоративный сайт</a></li>
+                        <li><a href="./acquiring.html">Эквайринг</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <div id="contacts" class="title">Контакты</div>
+                    <ul>
+                        <li>
+                            <div class="icon">➤</div>
+                            <a href="tel:+79109057337">8(910)905-73-37</a>
+                        </li>
+                        <li>
+                            <div class="icon">➤</div>
+                            <a href="mailto:tsssall1@mail.ru">tsssall1@mail.ru</a>
+                        </li>
+                        <li>
+                            <div class="icon">➤</div>
+                            <a href="tel:+79109057337">WhatsApp</a>
+                        </li>
+                        <li>
+                            <div class="icon">➤</div>
+                            <a href="tel:+79109057337">Telegram</a>
+                        </li>
+                        <li>
+                            <div class="icon">➤</div>
+                            <a href="">г. Рязань, ул. Щедрина 43</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle("light");
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="scripts/main.js"></script>
+
+</html>

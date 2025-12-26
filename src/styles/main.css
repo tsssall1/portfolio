@@ -1,0 +1,992 @@
+@charset "UTF-8";
+:root {
+  --c-dark: oklch(from var(--c-neutral) calc(l - 0.25) c h / 1);
+  --c-neutral: oklch(62.811% 0.02637 262.077);
+  --c-light: oklch(from var(--c-neutral) calc(l + 0.25) c h / 1);
+  --bg-dark: oklch(from var(--c-dark) l c h);
+  --bg: oklch(from var(--c-neutral) l c h);
+  --bg-light: oklch(from var(--c-light) l c h);
+  --text: oklch(0.90 0 300);
+  --text-muted: oklch(0.75 0 300);
+  --highlight: oklch(0.5 0 300);
+  --border: oklch(0.4 0.1 305);
+  --border-muted: oklch(0.3 0.05 305);
+  --primary: oklch(75.335% 0.15063 233.979);
+  --secondary: oklch(48.709% 0.01289 256.809);
+  --accent: oklch(66.024% 0.18785 250.198);
+  --danger: oklch(0.7 0.09 30);
+  --warning: oklch(0.7 0.09 100);
+  --success: oklch(0.7 0.09 160);
+  --info: oklch(0.7 0.09 260);
+}
+
+body.light {
+  --bg-dark: oklch(from var(--c-dark) calc(1 - l) c h);
+  --bg: oklch(from var(--c-neutral) calc(1 - l) c h);
+  --bg-light: oklch(from var(--c-light) calc(1 - l) c h);
+  --text: oklch(from var(--c-dark) calc(1 - l) c h);
+  --text-muted: oklch(from var(--c-neutral) calc(1 - l) c h);
+  --highlight: oklch(from var(--c-light) calc(1 - l) c h);
+}
+
+/* Modern Reset - убираем только самое надоедливое */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Плавный скролл для якорей */
+  scroll-behavior: smooth;
+  /* Фикс размера шрифта для доступности */
+  font-size: 140%;
+  /* Убирает горизонтальный скролл если что-то вылазит */
+  font-family: "tahoma";
+}
+@media (max-width: 1400px) {
+  html {
+    font-size: 120%;
+  }
+}
+@media (max-width: 800px) {
+  html {
+    font-size: 80%;
+  }
+}
+
+body {
+  /* Минимальная высота на весь вьюпорт */
+  min-height: 100vh;
+  /* Стандартный рендеринг шрифтов */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Предотвращает сдвиг контента при появлении скролла */
+  line-height: 1.5;
+}
+
+/* Убираем стандартные стили у списков */
+ol,
+ul {
+  list-style: none;
+}
+
+/* Убираем подчеркивание у ссылок, добавляем плавность */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+/* Убираем стандартные стили у кнопок и инпутов */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+input {
+  display: block;
+  flex-grow: 1;
+}
+
+/* Убираем стандартные стили у картинок */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Убираем кавычки у цитат */
+blockquote,
+q {
+  quotes: none;
+}
+
+/* Таблицы */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+body {
+  text-transform: none;
+  background-color: var(--bg-light);
+}
+
+.width-container {
+  max-width: 1400px;
+  padding: 0 2rem;
+  margin: 0 auto;
+}
+
+.title h1 {
+  text-transform: uppercase;
+}
+
+header {
+  width: 100%;
+  position: fixed;
+  background-color: var(--bg-dark);
+  z-index: 10;
+  top: 0;
+  padding: 0.5rem 0;
+  color: var(--text);
+}
+header .container {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+header .logo {
+  font-family: "tahoma";
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+header .menu-toggle {
+  display: none;
+}
+header .burger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 10px;
+  margin-left: auto;
+}
+header .burger-menu span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--text);
+  transition: all 0.3s ease;
+}
+header .menu-overlay {
+  display: none;
+}
+@media (max-width: 1000px) {
+  header {
+    /* Подменю в мобильной версии */
+    /* Показываем подменю при активном родителе */
+    /* Оверлей для закрытия меню */
+    /* Открытое состояние меню */
+    /* Анимация бургер-иконки в крестик */
+  }
+  header .burger-menu {
+    display: flex;
+  }
+  header .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    transition: right 0.4s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.5rem;
+    overflow-y: auto;
+  }
+  header .main-nav .menu {
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+  }
+  header .main-nav .menu-item {
+    width: 100%;
+  }
+  header .main-nav .menu a {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  header .main-nav .sub-menu {
+    position: static;
+    display: none;
+    box-shadow: none;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+    padding-left: 20px;
+  }
+  header .main-nav .sub-menu .menu-item a {
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: none;
+  }
+  header .menu-item-has-children.active .sub-menu {
+    display: block;
+  }
+  header .menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  header .menu-toggle:checked ~ .main-nav {
+    right: 0;
+  }
+  header .menu-toggle:checked ~ .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  header .menu-toggle:checked ~ .burger-menu span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+  }
+  header .menu-toggle:checked ~ .burger-menu span:nth-child(2) {
+    opacity: 0;
+  }
+  header .menu-toggle:checked ~ .burger-menu span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+}
+@media (max-width: 400px) {
+  header .main-nav {
+    width: 100%;
+    right: -100%;
+  }
+}
+@media (max-width: 1000px) {
+  header nav {
+    display: none;
+  }
+}
+header nav .menu {
+  display: flex;
+}
+header nav .menu a {
+  display: block;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  -webkit-text-decoration: underline solid rgba(0, 0, 0, 0) 1px;
+          text-decoration: underline solid rgba(0, 0, 0, 0) 1px;
+  text-underline-offset: 5px;
+}
+header nav .menu a.active {
+  -webkit-text-decoration: underline solid white 1px;
+          text-decoration: underline solid white 1px;
+  text-underline-offset: 5px;
+}
+header nav .menu a:hover {
+  -webkit-text-decoration: underline solid white 1px;
+          text-decoration: underline solid white 1px;
+  text-underline-offset: 5px;
+}
+header nav .menu .menu-item {
+  position: relative;
+}
+header nav .menu .sub-menu {
+  display: none;
+  position: absolute;
+  background-color: var(--bg-dark);
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+header nav .menu .menu-item:hover .sub-menu {
+  display: block;
+}
+@media (max-width: 1000px) {
+  header nav .menu .sub-menu {
+    position: static;
+    display: block;
+    box-shadow: none;
+    width: 100%;
+  }
+}
+
+form {
+  display: flex;
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  form {
+    flex-direction: column;
+  }
+}
+form input {
+  background-color: var(--text);
+  padding: 1rem;
+  border-radius: 1rem;
+}
+form button {
+  background-color: var(--primary);
+  color: var(--text);
+  padding: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+form button:hover {
+  background-color: var(--accent);
+}
+
+main .hero {
+  padding-top: 0;
+  background-color: var(--bg-light);
+  background-position: center;
+  background-size: cover;
+  height: 100vh;
+}
+main .hero b {
+  font-weight: normal;
+  color: var(--accent);
+}
+main .hero .width-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+@media (max-width: 1000px) {
+  main .hero .width-container {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  main .hero .width-container .title-left {
+    align-self: end;
+  }
+  main .hero .width-container .title-right {
+    align-self: start;
+  }
+}
+main .hero .carousel,
+main .hero img {
+  background-color: red;
+}
+main .hero img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+main .hero .title {
+  color: var(--bg-dark);
+}
+main .hero .title h1 {
+  font-family: "oswald";
+  font-size: 5rem;
+  padding-top: 1rem;
+  line-height: 1;
+}
+@media (max-width: 600px) {
+  main .hero .title h1 {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 380px) {
+  main .hero .title h1 {
+    font-size: 3.6rem;
+  }
+}
+main .hero .title h2 {
+  font-family: "tahoma";
+  font-weight: normal;
+  line-height: 1;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 1000px) {
+  main .hero .title h2 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 600px) {
+  main .hero .title h2 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 380px) {
+  main .hero .title h2 {
+    font-size: 1.2rem;
+  }
+}
+main .hero .title p {
+  margin-top: 2rem;
+}
+main section {
+  padding-top: 5rem;
+  line-height: 1;
+  color: var(--bg-dark);
+}
+main section .heading-title {
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+main section .section-title {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  font-family: "oswald";
+  font-weight: bold;
+  text-transform: uppercase;
+}
+@media (max-width: 1000px) {
+  main section .section-title {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  main section .section-title {
+    font-size: 1.2rem;
+  }
+}
+main section p {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+main section.cards-section ul.marked {
+  padding-left: 1rem;
+  list-style-type: disc;
+}
+main section.cards-section ul.marked li {
+  margin: 1rem;
+  font-size: 1.25rem;
+}
+main section.cards-section .cards {
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+main section.cards-section .cards .card {
+  background-color: var(--bg-dark);
+  color: var(--text);
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+main section.cards-section .cards .card .card-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+main section.cards-section .cards .card p {
+  font-size: 1rem;
+}
+main section.cards-section .card-row2 {
+  margin: 0 auto;
+  grid-template-columns: repeat(2, 1fr);
+  padding-top: 1rem;
+}
+main section.cards-section .card-row4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1100px) {
+  main section.cards-section .card-row4 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  main section.cards-section .cards,
+  main section.cards-section .card-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+main section.form-section {
+  background-color: var(--bg-dark);
+  padding-top: 0;
+  margin-top: 5rem;
+}
+main section.form-section .width-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+main section.form-section .width-container .form-container {
+  padding: 5rem 0;
+  flex-grow: 1;
+}
+main section.form-section .width-container .form-container .form-text {
+  color: var(--text);
+}
+main section.form-section .width-container .form-container .section-description .section-title {
+  margin-bottom: 0;
+}
+main section.form-section .width-container .form-container .section-description p {
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 1200px) {
+  main section.form-section .width-container {
+    grid-template-columns: 1fr;
+  }
+  main section.form-section .width-container .form-image {
+    display: none;
+  }
+}
+main section.form-section .width-container .form-image {
+  align-self: end;
+  height: auto;
+}
+main section.form-section .width-container .form-image img {
+  display: block;
+  flex-shrink: 1;
+  height: 100%;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+main section#calcSection {
+  color: var(--text);
+}
+main section#calcSection ul {
+  padding-left: 1rem;
+}
+main section#calcSection ul li {
+  list-style-type: disc;
+  margin: 1rem 0;
+}
+main section#calcSection ul li p {
+  margin-top: 1rem;
+}
+main section#calcSection .width-container {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  grid-template-columns: 1fr 2fr;
+  align-items: stretch;
+  gap: 2rem;
+}
+@media (max-width: 1100px) {
+  main section#calcSection .width-container {
+    grid-template-columns: 1fr;
+  }
+}
+main section#calcSection .width-container .form-container {
+  padding: 0;
+}
+main section#calcSection .width-container #mainForm {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+main section#calcSection form {
+  display: flex;
+  flex-direction: column;
+}
+main section#calcSection form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: var(--text);
+}
+main section#calcSection form .vertical {
+  display: flex;
+  flex-direction: column;
+}
+main section#calcSection form .horizontal {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 1100px) {
+  main section#calcSection form .horizontal {
+    flex-direction: column;
+  }
+}
+main section.list-section p {
+  margin-top: 1rem;
+}
+main section.list-section ul li {
+  margin: 2rem 0;
+}
+main section.list-section ul li p {
+  margin-top: 1rem;
+}
+main section.list-section ul li ul {
+  padding-left: 1.5rem;
+  list-style-type: square;
+  font-size: 1.2rem;
+}
+main section.list-section ul li ul li {
+  margin: 0.5rem;
+}
+main section.list-section ul.marked {
+  padding-left: 1rem;
+  list-style-type: disc;
+}
+main section.list-section ul.marked li {
+  margin: 1rem;
+  font-size: 1.25rem;
+}
+main section.list-section ol {
+  list-style-type: decimal;
+  padding-left: 1rem;
+}
+main section.list-section ol li {
+  margin: 1rem;
+  font-size: 1.25rem;
+}
+main section#aboutUs .cards .card {
+  background-color: initial;
+  color: var(--bg-dark);
+  padding-left: 0;
+  padding-right: 0;
+}
+main section#aboutUs .cards .card-title {
+  padding-top: 2rem;
+  font-family: "tahoma";
+}
+
+/* Стили для карусели наших проектов */
+.our-projects-swiper {
+  padding: 2rem 0 4rem 0;
+  position: relative;
+}
+
+.our-projects-swiper .swiper-wrapper {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  align-items: stretch;
+  /* Выравниваем карточки по высоте */
+}
+
+.our-projects-swiper .swiper-slide {
+  height: auto;
+  /* Позволяем слайдам принимать разную высоту */
+  display: flex;
+}
+
+.our-projects-swiper .card {
+  flex: 1;
+  /* Растягиваем карточку на всю высоту слайда */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-dark);
+  color: var(--text);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.our-projects-swiper .card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.our-projects-swiper .card-image {
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+}
+
+.our-projects-swiper .card-image img {
+  width: 100%;
+  height: 400px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 1rem;
+}
+@media (max-width: 1000px) {
+  .our-projects-swiper .card-image img {
+    height: 500px;
+  }
+}
+@media (max-width: 400px) {
+  .our-projects-swiper .card-image img {
+    height: 200px;
+  }
+}
+
+.our-projects-swiper .card-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.our-projects-swiper .card p {
+  font-size: 1rem;
+  line-height: 1.4;
+  flex-grow: 1;
+  /* Текст занимает оставшееся пространство */
+}
+
+/* Навигационные кнопки */
+.our-projects-swiper .swiper-button-prev,
+.our-projects-swiper .swiper-button-next {
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.our-projects-swiper .swiper-button-prev:hover,
+.our-projects-swiper .swiper-button-next:hover {
+  background-color: var(--accent);
+}
+
+.our-projects-swiper .swiper-button-prev::after,
+.our-projects-swiper .swiper-button-next::after {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Пагинация */
+.our-projects-swiper .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: var(--text);
+  opacity: 0.3;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.our-projects-swiper .swiper-pagination-bullet-active {
+  background-color: var(--primary);
+  opacity: 1;
+}
+
+/* Адаптивность для разных экранов */
+@media (max-width: 768px) {
+  .our-projects-swiper .swiper-button-prev,
+  .our-projects-swiper .swiper-button-next {
+    display: none;
+    /* Скрываем кнопки на мобильных */
+  }
+}
+#ourProjects .cards {
+  grid-template-columns: repeat(5, 1fr);
+}
+#ourProjects .cards .card-image {
+  width: 80%;
+  justify-self: center;
+  padding-bottom: 2rem;
+}
+
+footer {
+  margin-top: 5rem;
+  background-color: var(--bg-dark);
+  padding: 2rem 0;
+}
+footer .columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  color: var(--text) -muted;
+}
+@media (max-width: 1000px) {
+  footer .columns {
+    font-size: 80%;
+  }
+}
+@media (max-width: 800px) {
+  footer .columns {
+    display: flex;
+    flex-direction: column;
+    font-size: 100%;
+  }
+}
+footer .columns .title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+footer .columns .logo {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+footer .columns ul li {
+  color: var(--text);
+  margin: 0.5rem 0;
+  display: flex;
+  gap: 1rem;
+}
+footer .columns .copyright,
+footer .columns .trademark {
+  margin-top: 0.5rem;
+}
+
+.cta {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  background-color: var(--primary);
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  border-radius: 1rem;
+  position: relative;
+}
+.cta:hover {
+  background-color: var(--accent);
+}
+.cta::after {
+  mix-blend-mode: overlay;
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: 1rem;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.8), -10px -10px 30px rgba(255, 255, 255, 0.8);
+  transition: 0.5s;
+}
+.cta:hover::after {
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0), -10px -10px 30px rgba(255, 255, 255, 0);
+}
+
+.neom {
+  position: relative;
+}
+
+.neom::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  border-radius: 1rem;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.8), -10px -10px 30px rgba(255, 255, 255, 0.8);
+  transition: 0.5s;
+}
+
+.accordion {
+  background-color: white;
+  position: relative;
+}
+.accordion label {
+  display: block;
+  cursor: pointer;
+}
+.accordion input {
+  display: none;
+}
+.accordion .accordion__heading {
+  padding: 1rem;
+}
+.accordion .accordion__heading::after {
+  content: "▼";
+  position: absolute;
+  right: 1rem;
+  width: 1em;
+  height: 1em;
+  transform: rotateZ(0deg);
+  transition: transform 0.5s;
+}
+.accordion .accordion__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s;
+}
+.accordion .accordion__content .inner {
+  overflow: hidden;
+}
+.accordion .accordion__content .inner p {
+  padding: 1rem;
+}
+.accordion .accordion__heading:has(input:checked)::after {
+  transform: rotateZ(180deg);
+}
+.accordion .accordion__heading:has(input:checked) + .accordion__content {
+  grid-template-rows: 1fr;
+}
+
+dialog {
+  padding: 0;
+  margin: auto auto;
+  border: 0;
+  border-radius: 1rem;
+  background-color: var(--bg-dark);
+}
+dialog .form-container {
+  padding: 1rem;
+  color: var(--text);
+}
+dialog .form-container h3 {
+  font-size: 3rem;
+}
+@media (max-width: 800px) {
+  dialog .form-container h3 {
+    font-size: 2rem;
+  }
+}
+dialog .form-container h3,
+dialog .form-container p {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Стили для уведомлений */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 5px;
+  z-index: 10000;
+  animation: slideIn 0.3s ease;
+  font-family: "Tahoma", sans-serif;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+}
+
+.notification.success {
+  background-color: var(--success, #4CAF50);
+  color: white;
+  border-left: 4px solid #388E3C;
+}
+
+.notification.error {
+  background-color: var(--danger, #f44336);
+  color: white;
+  border-left: 4px solid #d32f2f;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+/* Стили для индикатора загрузки на кнопке */
+button[type=submit]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Валидация форм */
+input:invalid {
+  border-color: var(--danger, #f44336);
+}
+
+input:valid {
+  border-color: var(--success, #4CAF50);
+}/*# sourceMappingURL=main.css.map */
